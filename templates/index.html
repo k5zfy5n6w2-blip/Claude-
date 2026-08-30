@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Henderson Beach Resort — Weekly Report</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Henderson Beach Resort</h1>
+      <p class="sub">Weekly rev/pay report cleanup</p>
+    </header>
+
+    <form id="processForm">
+      <div class="dropzone" id="xlsxDrop">
+        <input type="file" id="xlsxInput" accept=".xlsx" hidden>
+        <div class="dz-inner">
+          <div class="dz-icon">📄</div>
+          <div class="dz-label" id="xlsxLabel">Drag &amp; drop this week's rev_pay_report .xlsx here, or click to browse</div>
+        </div>
+      </div>
+
+      <div class="dropzone" id="shotsDrop">
+        <input type="file" id="shotsInput" accept=".png,.jpg,.jpeg,.webp" multiple hidden>
+        <div class="dz-inner">
+          <div class="dz-icon">🖼️</div>
+          <div class="dz-label" id="shotsLabel">Optional: drag &amp; drop ipoolside.com reservation-grid screenshots here</div>
+        </div>
+      </div>
+
+      <button type="submit" id="processBtn" disabled>Process</button>
+    </form>
+
+    <div id="status" class="status" hidden></div>
+
+    <div id="results" class="results" hidden>
+      <section class="card">
+        <h2>Summary</h2>
+        <div class="stats" id="stats"></div>
+        <ul class="notes" id="notes"></ul>
+      </section>
+
+      <section class="card" id="recalcCard">
+        <h2>Recalculation check</h2>
+        <div id="recalcBody"></div>
+      </section>
+
+      <section class="card">
+        <h2>Cleaned file</h2>
+        <a id="downloadLink" class="download-btn" href="#" download>Download cleaned .xlsx</a>
+      </section>
+
+      <section class="card" id="crossRefCard" hidden>
+        <h2>Screenshot cross-reference</h2>
+        <div id="crossRefBody"></div>
+      </section>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
